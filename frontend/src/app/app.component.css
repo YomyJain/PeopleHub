@@ -1,0 +1,104 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 7%;
+  border-bottom: 1px solid var(--dark);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.brand-mark {
+  background: var(--espresso);
+  color: white;
+  padding: 8px 12px;
+  font-size: 25px;
+}
+
+.system-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--espresso);
+}
+
+nav {
+  display: flex;
+  gap: 45px;
+  padding: 18px 7% 0;
+  border-bottom: 1px solid var(--sand);
+}
+
+nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 15px;
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 15px;
+  border-bottom: 3px solid transparent;
+}
+
+nav a span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+nav a.active {
+  color: var(--espresso);
+  border-bottom-color: var(--espresso);
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--espresso);
+}
+
+.main-content {
+  width: 86%;
+  max-width: 1200px;
+  margin: 45px auto;
+  flex: 1;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 7% 0;
+  padding: 22px 0;
+  border-top: 1px solid var(--dark);
+  color: var(--espresso);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+  .system-label {
+    display: none;
+  }
+
+  nav {
+    gap: 25px;
+  }
+
+  .main-content {
+    margin: 25px auto;
+  }
+
+  footer {
+    font-size: 9px;
+  }
+}

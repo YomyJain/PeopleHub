@@ -1,0 +1,40 @@
+:root {
+  --espresso: #78513b;
+  --dark: #30251f;
+  --sand: #d4c7b8;
+  --cream: #f7f3ea;
+  --white: #ffffff;
+  --muted: #85776b;
+  --light: #ede5d8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+input,
+button {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+::selection {
+  background: var(--espresso);
+  color: white;
+}

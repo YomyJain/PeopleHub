@@ -1,0 +1,116 @@
+<section class="directory">
+
+  <div class="page-heading">
+
+    <span class="section-number">
+      02 / PERSONNEL RECORDS
+    </span>
+
+    <h1>Employee directory.</h1>
+
+    <div class="accent-line"></div>
+
+    <p>View and search registered employee records.</p>
+
+  </div>
+
+  <!-- Employee Statistics -->
+
+  <div class="stats">
+
+    <div class="stat">
+      <span>TOTAL EMPLOYEES</span>
+      <h2>{{ employees.length }}</h2>
+    </div>
+
+    <div class="stat">
+      <span>DEPARTMENTS</span>
+      <h2>{{ totalDepartments }}</h2>
+    </div>
+
+    <div class="stat">
+      <span>TOTAL PAYROLL</span>
+      <h2>₹{{ totalSalary | number:'1.0-2' }}</h2>
+    </div>
+
+  </div>
+
+  <!-- Search and Refresh -->
+
+  <div class="toolbar">
+
+    <input type="text"
+           [(ngModel)]="searchText"
+           placeholder="Search by name, department or ID">
+
+    <button (click)="loadEmployees()"
+            [disabled]="isLoading">
+      {{ isLoading ? 'Loading...' : 'Refresh ↻' }}
+    </button>
+
+  </div>
+
+  <p class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <p class="loading" *ngIf="isLoading">
+    Loading employee records...
+  </p>
+
+  <!-- Employee Table -->
+
+  <div class="table-wrapper" *ngIf="!isLoading">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>EMPLOYEE NAME</th>
+          <th>DEPARTMENT</th>
+          <th>AGE</th>
+          <th>SALARY</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let emp of filteredEmployees">
+
+          <td class="employee-id">{{ emp.id }}</td>
+
+          <td class="employee-name">
+            {{ emp.name }}
+          </td>
+
+          <td>{{ emp.dept }}</td>
+
+          <td>{{ emp.age }}</td>
+
+          <td>₹{{ emp.salary | number:'1.0-2' }}</td>
+
+        </tr>
+
+        <tr *ngIf="filteredEmployees.length === 0">
+
+          <td colspan="5" class="empty">
+            No employee records found.
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <div class="table-footer" *ngIf="!isLoading">
+
+    Showing {{ filteredEmployees.length }}
+    of {{ employees.length }} employees
+
+  </div>
+
+</section>

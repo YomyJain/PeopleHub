@@ -1,0 +1,166 @@
+<section class="registration">
+
+  <div class="page-heading">
+
+    <span class="section-number">
+      01 / PERSONNEL REGISTRATION
+    </span>
+
+    <h1>Add new employee.</h1>
+
+    <div class="accent-line"></div>
+
+    <p>Enter the employee's details below.</p>
+
+  </div>
+
+  <form #employeeForm="ngForm"
+        (ngSubmit)="addEmployee(employeeForm)">
+
+    <div class="form-grid">
+
+      <!-- Full Name -->
+
+      <div class="field">
+
+        <label for="name">01 / Full name</label>
+
+        <input type="text"
+               id="name"
+               name="name"
+               [(ngModel)]="employee.name"
+               #name="ngModel"
+               placeholder="Enter full name"
+               minlength="3"
+               required
+               [class.invalid-field]="name.touched && !validName">
+
+        <small class="hint">
+          Minimum 3 characters
+        </small>
+
+        <small class="validation-error"
+               *ngIf="name.touched && !validName">
+          Please enter a valid name.
+        </small>
+
+      </div>
+
+      <!-- Department -->
+
+      <div class="field">
+
+        <label for="dept">02 / Department</label>
+
+        <input type="text"
+               id="dept"
+               name="dept"
+               [(ngModel)]="employee.dept"
+               #dept="ngModel"
+               placeholder="Enter department"
+               required
+               [class.invalid-field]="dept.touched && !validDept">
+
+        <small class="hint">
+          Employee's assigned department
+        </small>
+
+        <small class="validation-error"
+               *ngIf="dept.touched && !validDept">
+          Department is required.
+        </small>
+
+      </div>
+
+      <!-- Age -->
+
+      <div class="field">
+
+        <label for="age">03 / Age</label>
+
+        <input type="number"
+               id="age"
+               name="age"
+               [(ngModel)]="employee.age"
+               #age="ngModel"
+               placeholder="Enter age"
+               min="19"
+               max="55"
+               step="1"
+               required
+               [class.invalid-field]="age.touched && !validAge">
+
+        <small class="hint">
+          Between 19 and 55 years
+        </small>
+
+        <small class="validation-error"
+               *ngIf="age.touched && !validAge">
+          Enter a whole number between 19 and 55.
+        </small>
+
+      </div>
+
+      <!-- Salary -->
+
+      <div class="field">
+
+        <label for="salary">04 / Salary (₹)</label>
+
+        <input type="number"
+               id="salary"
+               name="salary"
+               [(ngModel)]="employee.salary"
+               #salary="ngModel"
+               placeholder="Enter salary"
+               step="0.01"
+               required
+               [class.invalid-field]="salary.touched && !validSalary">
+
+        <small class="hint">
+          Must exceed ₹20,000
+        </small>
+
+        <small class="validation-error"
+               *ngIf="salary.touched && !validSalary">
+          Salary must be greater than ₹20,000.
+        </small>
+
+      </div>
+
+    </div>
+
+    <div class="form-note">
+      Employee ID is generated automatically.
+    </div>
+
+    <div class="actions">
+
+      <button type="submit"
+              class="primary-btn"
+              [disabled]="employeeForm.invalid || !isValid || isSaving">
+
+        {{ isSaving ? 'Registering...' : 'Register employee ↗' }}
+
+      </button>
+
+      <button type="button"
+              class="clear-btn"
+              [disabled]="isSaving"
+              (click)="resetForm(employeeForm)">
+        Clear form
+      </button>
+
+    </div>
+
+  </form>
+
+  <div class="success" *ngIf="message">
+    {{ message }}
+  </div>
+
+  <div class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+</section>

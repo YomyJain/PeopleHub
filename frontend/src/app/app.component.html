@@ -1,0 +1,41 @@
+<div class="layout">
+
+  <header class="topbar">
+
+    <div class="brand">
+      <span class="brand-mark">P.</span>
+      <span>peoplehub</span>
+    </div>
+
+    <span class="system-label">
+      PERSONNEL SYSTEM
+    </span>
+
+  </header>
+
+  <nav>
+
+    <a routerLink="/add-employee"
+       routerLinkActive="active">
+      <span>01</span>
+      Add employee
+    </a>
+
+    <a routerLink="/view-employees"
+       routerLinkActive="active">
+      <span>02</span>
+      Employee directory
+    </a>
+
+  </nav>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer>
+    <span>PEOPLEHUB — EMPLOYEE MANAGEMENT</span>
+    <span>2026</span>
+  </footer>
+
+</div>

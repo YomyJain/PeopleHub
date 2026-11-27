@@ -1,0 +1,151 @@
+.registration {
+  max-width: 950px;
+}
+
+.section-number {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--espresso);
+}
+
+h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  letter-spacing: -2.5px;
+  line-height: 1.1;
+  margin: 15px 0;
+  font-weight: 700;
+}
+
+.accent-line {
+  width: 50px;
+  height: 5px;
+  background: var(--espresso);
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 22px 0 30px;
+}
+
+form {
+  border-top: 1px solid var(--sand);
+  padding-top: 30px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  background: var(--white);
+  color: var(--dark);
+  border: 1px solid var(--sand);
+  border-radius: 0;
+  outline: none;
+}
+
+input::placeholder {
+  color: #998d80;
+}
+
+input:focus {
+  border-color: var(--espresso);
+  outline: 1px solid var(--espresso);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.validation-error {
+  color: #a33b32;
+  font-size: 12px;
+}
+
+input.invalid-field {
+  border-color: #a33b32;
+  background: #fff7f5;
+}
+
+.form-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 30px 0 20px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 25px;
+  border-top: 1px solid var(--sand);
+  padding-top: 25px;
+}
+
+button {
+  border-radius: 0;
+  font-weight: 500;
+}
+
+.primary-btn {
+  background: var(--espresso);
+  color: white;
+  border: none;
+  padding: 16px 25px;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: var(--dark);
+}
+
+.clear-btn {
+  background: transparent;
+  color: var(--dark);
+  border: none;
+  padding: 12px 0;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.success,
+.error {
+  padding: 15px;
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.success {
+  background: #e7eddf;
+  border-left: 3px solid #526c42;
+  color: #405536;
+}
+
+.error {
+  background: #f4e3df;
+  border-left: 3px solid #a33b32;
+  color: #a33b32;
+}
+
+@media (max-width: 650px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}

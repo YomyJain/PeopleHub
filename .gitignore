@@ -1,0 +1,26 @@
+# Angular
+node_modules/
+.angular/
+dist/
+
+# Spring Boot
+target/
+*.class
+*.log
+
+# Eclipse
+.settings/
+.project
+.classpath
+
+# VS Code
+.vscode/
+
+# Environment variables and credentials
+.env
+.env.*
+application-local.properties
+
+# Operating system files
+.DS_Store
+Thumbs.db
